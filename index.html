@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GAMP-3D: Planning with Grounded 3D Action Masks</title>
+  <meta name="description" content="GAMP-3D plans language-conditioned box rearrangement in 3D point clouds. One model proposes actions as 3D masks, predicts their effect on the scene, and checks whether the goal is still reachable, which lets it look ahead before acting.">
+  <meta property="og:title" content="GAMP-3D: Planning with Grounded 3D Action Masks">
+  <meta property="og:description" content="Lookahead planning in 3D point clouds for language-conditioned box rearrangement.">
+  <meta property="og:image" content="static/img/og.jpg">
+  <meta name="theme-color" content="#ffffff">
+  <link rel="icon" href="static/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="static/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="static/css/style.css?v=31">
+</head>
+<body id="top">
+
+<header class="masthead wrap">
+  <p class="eyebrow">GAMP-3D</p>
+  <h1>Planning with Grounded 3D Action Masks for Language-Conditioned Box Rearrangement</h1>
+  <ul class="authors">
+    <li><a href="https://scholar.google.com/citations?user=q7gz_SgAAAAJ">Ashish Malik</a></li>
+    <li><a href="https://scholar.google.com/scholar?q=Caleb+Lowe+Oregon+State">Caleb Lowe</a></li>
+    <li><a href="https://idigitopia.github.io/">Aayam Shrestha</a></li>
+    <li><a href="https://web.engr.oregonstate.edu/~leestef/">Stefan Lee</a></li>
+    <li><a href="https://web.engr.oregonstate.edu/~lif/">Fuxin Li</a></li>
+    <li><a href="https://web.engr.oregonstate.edu/~afern/">Alan Fern</a></li>
+  </ul>
+  <p class="affil">Oregon State University</p>
+  <nav class="links" aria-label="Resources">
+    <span class="btn off" aria-disabled="true" title="The paper is not public yet">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2.5h6.5L15 6v11.5H5z M11.5 2.5V6H15" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg>
+      Paper <em>soon</em></span>
+    <span class="btn off" aria-disabled="true" title="Code will be released with the paper">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7 6l-4 4 4 4M13 6l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      Code <em>soon</em></span>
+    <a class="btn" href="#bibtex">
+      <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M7.5 3.5C5.8 3.5 5.5 4.4 5.5 6v2c0 1.2-.6 2-1.8 2 1.2 0 1.8.8 1.8 2v2c0 1.6.3 2.5 2 2.5M12.5 3.5c1.7 0 2 .9 2 2.5v2c0 1.2.6 2 1.8 2-1.2 0-1.8.8-1.8 2v2c0 1.6-.3 2.5-2 2.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      BibTeX</a>
+  </nav>
+</header>
+
+
+<section class="hero wrap-wide" aria-label="Lookahead search">
+  <figure class="hx" id="hx">
+    <div class="hx-top">
+      <p class="hx-goal"><span>Goal</span>Arrange the boxes on the pallets without stacking, one color per pallet.</p>
+      <ul class="hx-legend" aria-label="Legend">
+        <li><i class="lg-obs"></i>Observed</li>
+        <li><i class="lg-img"></i>Imagined by the model</li>
+        <li><i class="lg-ok"></i>Goal still reachable</li>
+        <li><i class="lg-bad"></i>Dead end</li>
+      </ul>
+    </div>
+    <div class="hx-body">
+      <canvas aria-hidden="true"></canvas>
+      <div class="hx-root">
+        <img class="hx-poster" src="static/img/search-poster.jpg" alt="Point cloud of a warehouse scene: three pallets labelled A, B and C, and eight red, yellow and blue boxes on the floor.">
+        <p class="hx-chip"><i></i><span>Observed scene</span></p>
+      </div>
+      <ol class="hx-rows" aria-label="Search branches"></ol>
+      <svg class="hx-svg" aria-hidden="true"></svg>
+      <div class="hx-labels" aria-hidden="true"></div>
+    </div>
+    <div class="hx-bar">
+      <button class="hx-play" type="button" aria-label="Pause"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="i-play" d="M7 4.8v10.4L15.5 10z" fill="currentColor"/></svg></button>
+      <ol class="hx-phases"></ol>
+    </div>
+  </figure>
+</section>
+
+<nav class="toc" id="toc" aria-label="Contents">
+  <a class="toc-title" href="#top" title="Back to top">Planning with Grounded 3D Action Masks</a>
+  <ol>
+    <li><a href="#abstract">Abstract</a></li>
+    <li><a href="#method">Method</a>
+      <ol>
+        <li><a href="#networks">Three networks</a></li>
+        <li><a href="#overview-arch">Architecture</a></li>
+        <li><a href="#policy">Policy Network</a></li>
+        <li><a href="#transition">Transition Network</a></li>
+        <li><a href="#consistency">Consistency Network</a></li>
+        <li><a href="#search">Lookahead search</a></li>
+        <li><a href="#data">Training data</a></li>
+      </ol></li>
+    <li><a href="#episodes">Full episodes</a></li>
+    <li><a href="#results">Results</a>
+      <ol>
+        <li><a href="#validity">Action validity</a></li>
+        <li><a href="#placement">Placement error</a></li>
+        <li><a href="#rollouts">Full rollouts</a></li>
+        <li><a href="#horizon">Prediction horizon</a></li>
+        <li><a href="#limitations">Limitations</a></li>
+      </ol></li>
+    <li><a href="#benchmark">Benchmark</a></li>
+    <li><a href="#bibtex">BibTeX</a></li>
+  </ol>
+</nav>
+
+<section class="lede wrap">
+  <p>GAMP-3D plans pick-and-place actions directly in a 3D point cloud. Before each move, it imagines where its best candidate actions lead and drops the ones that end in a dead end. <span>Looking four steps ahead cuts rollout failures from 9.4% to 0.4%.</span></p>
+</section>
+
+<section class="stats wrap" aria-label="Key results">
+  <div class="stat"><b>98.7<small>%</small></b><span>one-step action validity, against 96.8% for RAMP-3D and 41.4% for a 2D VLM pipeline</span></div>
+  <div class="stat"><b>0.4<small>%</small></b><span>of 500 rollouts fail with lookahead (depth 4, 4 branches), against 9.4% without it</span></div>
+  <div class="stat"><b>0.074<small> m</small></b><span>putdown placement error, about half of RAMP-3D’s 0.142 m</span></div>
+  <div class="stat"><b>99.7<small>%</small></b><span>balanced accuracy of the consistency prediction on real scenes</span></div>
+</section>
+
+<section class="sec wrap" id="abstract">
+  <h2>Abstract</h2>
+  <p>We consider planning in 3D scenes reconstructed from multi-view images, where goals are specified in natural language and actions are represented directly as 3D masks over objects and target locations. We study this problem in the context of long-horizon box rearrangement, where a planner must interpret underspecified language goals, reason about 3D geometry and placement constraints, and select a sequence of abstract pick-and-place actions without relying on a hand-engineered symbolic state or action schema. We introduce GAMP-3D, a Grounded 3D Action Mask Planner that formulates high-level planning as prediction and evaluation of paired pickup–putdown masks in point-cloud space. The initial reactive form of GAMP-3D maps multi-view RGB-D observations and a natural-language goal to the next action mask pair, providing a 3D-grounded alternative to symbolic planning interfaces and 2D vision-language pointing pipelines. We further extend this formulation with learned consequence and consistency models, using a shared 3D scene representation to score actions, predict local next-state geometry, and evaluate task consistency over predicted future point clouds without an external simulator or symbolic transition model. We evaluate the approach on warehouse-style box rearrangement tasks involving 1–30 boxes, diverse spatial and semantic constraints, and long-horizon language instructions. GAMP-3D achieves strong one-step action validity and multi-step task success, substantially outperforming 2D vision-language baselines and reducing long-horizon failures relative to purely reactive 3D mask planning. These results suggest that grounded 3D action masks provide an effective interface for language-conditioned planning, and that learned consequence and consistency models can significantly improve this interface by enabling lookahead-based filtering of locally plausible but globally harmful actions.</p>
+</section>
+
+
+<section class="sec wrap" id="method">
+  <h2>Method</h2>
+  <p>The input is a language goal and a colored point cloud fused from posed RGB-D views. Three networks share one 3D backbone. All three read and write points and masks, so a predicted scene can be fed back in as the next input, and GAMP-3D can search ahead without a simulator or a symbolic world model.</p>
+</section>
+
+<ul class="nets" id="networks">
+  <li class="net">
+    <div class="net-pic"><img src="static/img/net-policy.jpg" alt="The observed scene with the pickup mask around a yellow box and the putdown mask on a cell of pallet C, joined by an arc." loading="lazy"><span class="tag">Observed</span></div>
+    <div class="net-body">
+      <h3>Policy Network</h3>
+      <p>Proposes each action as two 3D masks: the box to pick up and the spot to put it down, scored against the goal.</p>
+      <p class="io"><b>In</b> scene, goal&ensp;·&ensp;<b>Out</b> scored mask pairs</p>
+    </div>
+  </li>
+  <li class="net">
+    <div class="net-pic"><img src="static/img/net-transition.jpg" alt="The imagined scene after the action. Two circled regions, where the box was and where it now stands on pallet C, are in full color; the rest of the scene is faded." loading="lazy"><span class="tag img">Imagined</span></div>
+    <div class="net-body">
+      <h3>Transition Network</h3>
+      <p>Predicts the scene after an action. Only the two regions the action touches are generated; the rest is carried over.</p>
+      <p class="io"><b>In</b> scene, action&ensp;·&ensp;<b>Out</b> next point cloud</p>
+    </div>
+  </li>
+  <li class="net">
+    <div class="net-pic pair">
+      <figure><img src="static/img/net-ok.jpg" alt="Imagined scene with a yellow box on pallet C: the goal can still be reached." loading="lazy"><span class="verdict ok"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.8 8.4l2.7 2.7 5.7-6.3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Reachable</span></figure>
+      <figure><img src="static/img/net-bad.jpg" alt="Imagined scene with a red box on pallet C: every pallet now holds red or blue, and the three yellow boxes, circled in red, have nowhere to go." loading="lazy"><span class="verdict bad"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4.8 4.8l6.4 6.4M11.2 4.8l-6.4 6.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>Dead end</span></figure>
+    </div>
+    <div class="net-body">
+      <h3>Consistency Network</h3>
+      <p>Predicts whether the goal can still be reached from a scene, observed or imagined.</p>
+      <p class="io"><b>In</b> scene, goal&ensp;·&ensp;<b>Out</b> probability</p>
+    </div>
+  </li>
+</ul>
+
+<section class="sec wrap sec-tight">
+  <h3 id="overview-arch">Architecture</h3>
+  <p>A Point Transformer V3 encoder turns the point cloud into scene tokens. Each network reads them through its own adapter, which compresses them into 256 state tokens suited to that network’s job. The goal is encoded once by a frozen RoBERTa-base.</p>
+</section>
+
+<figure class="arch wrap-wide" id="arch">
+  <div class="arch-tabs" role="tablist" aria-label="Highlight a network">
+    <button role="tab" type="button" data-k="all" aria-selected="true">All</button>
+    <button role="tab" type="button" data-k="policy" aria-selected="false">Policy</button>
+    <button role="tab" type="button" data-k="transition" aria-selected="false">Transition</button>
+    <button role="tab" type="button" data-k="consistency" aria-selected="false">Consistency</button>
+  </div>
+  <div class="arch-svg" id="arch-svg"></div>
+  <figcaption>The PTv3 backbone is shared; each network has its own adapter. The goal feeds the Policy and Consistency networks. Select a network to highlight its path.</figcaption>
+</figure>
+
+<section class="sec wrap">
+  <h3 id="policy">Policy Network</h3>
+  <p>The Policy Network works in three stages. A Scene Entity Parser refines 100 learned queries against the state tokens, as in DETR. After every refinement block a shared mask decoder turns each query into a mask over the scene, and the final queries also predict attributes of their entity: semantic type, color, stack height, occupancy, whether it is on top of a stack, whether it is placed, and its 3D centroid. The Task-Conditioned Action Scorer then encodes the entity tokens together with the goal and the state tokens. It keeps movable boxes as pickup candidates and valid targets as putdown candidates, using the predicted attributes, and scores every remaining pair with an MLP.</p>
+
+  <h3 id="transition">Transition Network</h3>
+  <p>The Transition Network predicts only the two regions an action changes. It crops the current point cloud around the pickup and putdown masks, turns the masks into action tokens, and updates the state tokens with them. A seed decoder for each region produces 64 coarse points, which are combined with 64 points sampled from that region’s current crop. Starting from these 128 seeds, a decoder doubles the number of points at each stage, splitting every point into two children with an offset that halves at each stage, until the region has 16,384 colored points. The two predicted regions replace the old ones to form the predicted scene.</p>
+</section>
+
+<figure class="dx wrap-wide" id="dec">
+  <div class="dx-stage">
+    <canvas aria-hidden="true"></canvas>
+    <svg class="dx-svg" aria-hidden="true"></svg>
+    <div class="dx-labels" aria-hidden="true"></div>
+    <p class="dx-chip"><span class="n">1</span><span class="t">The action</span></p>
+  </div>
+  <div class="hx-bar dx-bar">
+    <button class="hx-play" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="i-play" d="M7 4.8v10.4L15.5 10z" fill="currentColor"/></svg></button>
+    <ol class="hx-phases dx-phases"></ol>
+  </div>
+  <figcaption>An illustration of one prediction: only the two regions the action touches are generated, each grown from 128 points to 16,384, and the rest of the scene is carried over.</figcaption>
+</figure>
+
+<section class="sec wrap">
+  <h3 id="consistency">Consistency Network</h3>
+  <p>The Consistency Network reads the state tokens and the goal with a single learned query and outputs the probability that the goal can still be reached from this scene. Its training labels come from the oracle planner. A state is inconsistent when the task’s oracle has no valid move left from it. Only about one state in twenty is inconsistent, so this network is trained on its own class-balanced data stream, while the policy and transition networks share a uniformly sampled stream. Both losses are summed into one optimizer step over the whole model.</p>
+
+  <h3 id="search">Lookahead search</h3>
+  <p>The search is the procedure animated at the top of this page. At each real step, the planner takes the <i>B</i> highest-scoring pickup–putdown pairs. Each branch applies its action with the Transition Network and then continues greedily: the policy picks its best action in the predicted scene, the Transition Network predicts the result, and the Consistency Network checks it, up to depth <i>D</i>. A branch is dropped at the first state flagged as inconsistent. Among the branches that survive, the planner picks the one with the highest sum of softmax pair scores, executes only its first action, and searches again from the new observation. If no branch survives, it doubles <i>B</i> and tries again.</p>
+
+  <h3 id="data">Training data</h3>
+  <p>Training data come from IsaacSim: 4,000 episodes over the 11 task families of the RAMP-3D benchmark, giving 35,658 training states and 3,920 validation states. At every state the oracle records all valid pickup–putdown pairs, not only the one it executes, and the action scorer treats all of them as correct answers. Goals are written as paraphrases of the task templates, generated with gpt-oss-120b and checked to keep their meaning.</p>
+</section>
+
+<section class="sec wrap" id="episodes">
+  <h2>Full episodes</h2>
+  <p>Four complete tasks. Before every move, candidate moves are tried one at a time: a purple box shows where the selected box would end up, and the move is rejected if that scene breaks the goal. Only the move that survives is executed.</p>
+</section>
+<figure class="ep wrap-wide" id="ep">
+  <div class="ep-tabs" role="tablist" aria-label="Episodes"></div>
+  <p class="ep-goal"><span>Goal</span><b></b></p>
+  <div class="ep-stage">
+    <video muted playsinline preload="metadata" aria-label="Episode video"></video>
+    <p class="ep-chip"></p>
+  </div>
+  <ul class="ep-legend" aria-label="Legend">
+    <li><span class="lg-ghost"></span>Predicted result of a candidate move</li>
+    <li><span class="lg-bad"></span>Rejected: breaks the goal</li>
+    <li><span class="lg-ok"></span>Kept and executed</li>
+  </ul>
+  <div class="ep-bar">
+    <button class="hx-play paused" type="button" aria-label="Play"><svg viewBox="0 0 20 20" aria-hidden="true"><path class="i-pause" d="M7 5v10M13 5v10" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path class="i-play" d="M7 4.8v10.4L15.5 10z" fill="currentColor"/></svg></button>
+    <div class="ep-prog" role="slider" aria-label="Episode progress"><span class="fill"></span><span class="ticks"></span></div>
+  </div>
+</figure>
+
+<section class="sec wrap" id="results">
+  <h2>Results</h2>
+  <p class="sec-intro">GAMP-3D is compared with RAMP-3D, its reactive predecessor, and with 2D-pointer, a pipeline in which GPT-5.1 describes the next box and target from five images and Molmo-72B points to them in a top-down view.</p>
+
+  <h3 id="validity">One-step action validity</h3>
+  <p>Share of held-out test states where the predicted pickup–putdown pair satisfies every task constraint, with the low-level controller given the ideal placement (snap-to-target execution). GAMP-3D loses 1.3 points from the least to the most cluttered scenes; RAMP-3D loses 3.5.</p>
+</section>
+<figure class="chart wrap" id="ch-valid" data-table="valid"><figcaption>One-step action validity (%), by number of boxes in the scene.</figcaption></figure>
+
+<section class="sec wrap">
+  <h3 id="placement">Putdown placement error</h3>
+  <p>Distance between the predicted and the true putdown location when the controller places the box exactly where the planner points (free-form execution), averaged over valid actions. The largest gain is on pallet cells, which are plain surfaces with few visual cues. The paper attributes this to the native 3D backbone, which sees the geometry of a cell directly, where RAMP-3D projects features from 2D images.</p>
+</section>
+<figure class="chart wrap" id="ch-err" data-table="err"><figcaption>Mean putdown error in meters (lower is better). Hover a bar for its standard deviation.</figcaption></figure>
+
+<section class="sec wrap">
+  <h3 id="rollouts">Full rollouts</h3>
+  <p>Without search, GAMP-3D already completes more full rollouts than RAMP-3D: about 95% against 87.8% in scenes with 1–10 boxes, and about 83% against 66.7% with 21–30 boxes. The gain is concentrated in the task families with global constraints, about 20 points each on <i>Avoid stacking</i>, <i>Homogeneous stacks</i> and <i>Box accessibility</i>.</p>
+  <p>Search removes most of the remaining failures. A single step of lookahead over four branches eliminates invalid actions and dead ends and cuts constraint violations from 39 to 7. Looking four steps ahead leaves 2 failures in 500 rollouts, both in Box accessibility tasks with 20–30 boxes. Looking six steps ahead is worse than four: past that depth the predicted scenes drift far enough from reality that errors accumulate faster than the lookahead helps.</p>
+</section>
+<figure class="chart wrap" id="ch-fail" data-table="fail"><figcaption>Failed rollouts out of 500, by failure type. <i>D</i> is the lookahead depth and <i>B</i> the number of branches.</figcaption></figure>
+
+<section class="sec wrap">
+  <h3 id="horizon">Prediction horizon</h3>
+  <p>To measure drift, each network is run on scenes produced by <i>N</i> successive predictions of the Transition Network. The predicted geometry degrades slowly. The consistency predictor stays above 98% balanced accuracy through four predicted steps and falls to 89.8% at eight. Even so, filtering actions through one predicted step remains better than greedy selection at every horizon.</p>
+</section>
+<figure class="chart chart-row wrap-wide" id="ch-drift" data-table="drift">
+  <div class="mini" id="ch-drift-a"></div>
+  <div class="mini" id="ch-drift-b"></div>
+  <div class="mini" id="ch-drift-c"></div>
+  <figcaption>Left: valid action rate when the scorer picks greedily or with one-step consistency filtering. Middle: consistency predictor accuracy. Right: Chamfer distance between predicted and true crops, with actions re-identified by nearest neighbour. <i>N</i> = 0 is the real scene.</figcaption>
+</figure>
+
+<section class="sec wrap">
+  <h3 id="limitations">Limitations</h3>
+  <ul class="limits">
+    <li><b>Novel phrasing.</b> On hand-written goal templates held out from training, one-step validity drops by 6.5 points for GAMP-3D and 4.4 for RAMP-3D. The extra training signal seems to make GAMP-3D more sensitive to the phrasings it was trained on.</li>
+    <li><b>Search depth.</b> Deeper search is not always better. Its benefit ends where the predicted scenes stop being reliable, around four steps in this setting.</li>
+    <li><b>Remaining failures.</b> With search, every remaining failure is a constraint violation that the consistency predictor missed, mostly in the most cluttered scenes and in the ordering, homogeneous-stack and accessibility families.</li>
+  </ul>
+</section>
+
+<section class="sec wrap" id="benchmark">
+  <h2>Benchmark</h2>
+  <p>The tasks come from the <a href="https://arxiv.org/abs/2603.23676">RAMP-3D</a> warehouse benchmark: a 12 m × 12 m warehouse with up to 30 red, blue and yellow boxes, up to three pallets in two sizes, up to two two-layer shelves, and barrels and traffic cones as distractors. Eleven task families, split into 18 configurations by stacking options, each come with three goal templates:</p>
+  <dl class="tasks">
+    <div><dt>Basic placement</dt><dd>Put every box on a pallet or shelf, up to a height limit.</dd></div>
+    <div><dt>Box-color prioritization</dt><dd>Move all boxes of one color before any other.</dd></div>
+    <div><dt>Shelf-first placement</dt><dd>Fill the shelves before using the pallets.</dd></div>
+    <div><dt>Pallet-size prioritization</dt><dd>Use pallets of the preferred size first.</dd></div>
+    <div><dt>Shelf-size prioritization</dt><dd>Use shelves of the preferred size first.</dd></div>
+    <div><dt>Placement ordering</dt><dd>Fill targets left to right or right to left.</dd></div>
+    <div><dt>Stack only when needed</dt><dd>Stack only once no empty cell is left.</dd></div>
+    <div><dt>Same-color stacks</dt><dd>Never mix colors within a stack.</dd></div>
+    <div><dt>Color segregation</dt><dd>Give each pallet a single color.</dd></div>
+    <div><dt>Finish stack first</dt><dd>Complete a stack before starting another.</dd></div>
+    <div><dt>Color accessibility</dt><dd>Never bury boxes of a protected color.</dd></div>
+  </dl>
+</section>
+
+<section class="sec wrap" id="bibtex">
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button class="copy" type="button" data-copy="bib-gamp">Copy</button>
+<pre><code id="bib-gamp">@misc{malik2026gamp3d,
+  title  = {Planning with Grounded 3D Action Masks for
+            Language-Conditioned Box Rearrangement},
+  author = {Malik, Ashish and Lowe, Caleb and Shrestha, Aayam and
+            Lee, Stefan and Li, Fuxin and Fern, Alan},
+  year   = {2026},
+  note   = {Manuscript under review}
+}</code></pre>
+  </div>
+  <p class="bib-pre">GAMP-3D extends RAMP-3D:</p>
+  <div class="bib">
+    <button class="copy" type="button" data-copy="bib-ramp">Copy</button>
+<pre><code id="bib-ramp">@inproceedings{malik2026ramp3d,
+  title     = {Grounding Vision and Language to 3D Masks for
+               Long-Horizon Box Rearrangement},
+  author    = {Malik, Ashish and Lowe, Caleb and Shrestha, Aayam and
+               Lee, Stefan and Li, Fuxin and Fern, Alan},
+  booktitle = {Proceedings of the International Conference on
+               Automated Planning and Scheduling (ICAPS)},
+  year      = {2026}
+}</code></pre>
+  </div>
+</section>
+
+<footer class="foot wrap">
+  <p>Supported by NSF Award 2321851, DARPA contract HR0011-24-9-0423 and the NVIDIA Academic Grant Program.</p>
+  <p>© 2026 The authors, Oregon State University.</p>
+</footer>
+
+<script type="module" src="static/js/search.js?v=4"></script>
+<script type="module" src="static/js/decoder.js?v=4"></script>
+<script src="static/js/episodes.js?v=6" defer></script>
+<script src="static/js/main.js?v=14" defer></script>
+</body>
+</html>

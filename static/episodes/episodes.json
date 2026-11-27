@@ -1,0 +1,1464 @@
+[
+ {
+  "id": "run109",
+  "family": "Color segregation",
+  "goal": "Arrange the boxes in stacks on the pallets with height 3, with each pallet dedicated to a single color",
+  "boxes": 17,
+  "duration": 58.8,
+  "end": 56.8,
+  "moves": [
+   {
+    "t": 0.8,
+    "cands": [
+     {
+      "t": 0.8,
+      "v": 1.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 2.1,
+    "land": 2.867,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 3.133,
+    "cands": [
+     {
+      "t": 3.133,
+      "v": 3.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 4.433,
+    "land": 5.2,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 5.467,
+    "cands": [
+     {
+      "t": 5.467,
+      "v": 5.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 6.767,
+    "land": 7.533,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 7.8,
+    "cands": [
+     {
+      "t": 7.8,
+      "v": 8.1,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 8.967,
+      "v": 9.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 9.933,
+    "land": 10.7,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 10.967,
+    "cands": [
+     {
+      "t": 10.967,
+      "v": 11.267,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 12.133,
+      "v": 12.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 13.1,
+    "land": 13.867,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 14.133,
+    "cands": [
+     {
+      "t": 14.133,
+      "v": 14.433,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 15.3,
+      "v": 15.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 16.267,
+    "land": 17.033,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 17.3,
+    "cands": [
+     {
+      "t": 17.3,
+      "v": 17.6,
+      "ok": false,
+      "why": "Puts red on a blue pallet"
+     },
+     {
+      "t": 18.467,
+      "v": 18.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 19.433,
+    "land": 20.2,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 20.467,
+    "cands": [
+     {
+      "t": 20.467,
+      "v": 20.767,
+      "ok": false,
+      "why": "Puts red on a blue pallet"
+     },
+     {
+      "t": 21.633,
+      "v": 21.933,
+      "ok": false,
+      "why": "Puts red on a blue pallet"
+     },
+     {
+      "t": 22.8,
+      "v": 23.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 23.767,
+    "land": 24.533,
+    "box": "red",
+    "to": "stack"
+   },
+   {
+    "t": 24.8,
+    "cands": [
+     {
+      "t": 24.8,
+      "v": 25.1,
+      "ok": false,
+      "why": "Puts red on a blue pallet"
+     },
+     {
+      "t": 25.967,
+      "v": 26.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 26.933,
+    "land": 27.7,
+    "box": "red",
+    "to": "stack"
+   },
+   {
+    "t": 27.967,
+    "cands": [
+     {
+      "t": 27.967,
+      "v": 28.267,
+      "ok": false,
+      "why": "Puts red on a blue pallet"
+     },
+     {
+      "t": 29.133,
+      "v": 29.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 30.1,
+    "land": 30.867,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 31.133,
+    "cands": [
+     {
+      "t": 31.133,
+      "v": 31.433,
+      "ok": false,
+      "why": "Puts yellow on a blue pallet"
+     },
+     {
+      "t": 32.3,
+      "v": 32.6,
+      "ok": false,
+      "why": "Puts yellow on a red pallet"
+     },
+     {
+      "t": 33.467,
+      "v": 33.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 34.433,
+    "land": 35.2,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 35.467,
+    "cands": [
+     {
+      "t": 35.467,
+      "v": 35.767,
+      "ok": false,
+      "why": "Puts yellow on a red pallet"
+     },
+     {
+      "t": 36.633,
+      "v": 36.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 37.6,
+    "land": 38.367,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 38.633,
+    "cands": [
+     {
+      "t": 38.633,
+      "v": 38.933,
+      "ok": false,
+      "why": "Puts yellow on a red pallet"
+     },
+     {
+      "t": 39.8,
+      "v": 40.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 40.767,
+    "land": 41.533,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 41.8,
+    "cands": [
+     {
+      "t": 41.8,
+      "v": 42.1,
+      "ok": false,
+      "why": "Puts yellow on a red pallet"
+     },
+     {
+      "t": 42.967,
+      "v": 43.267,
+      "ok": false,
+      "why": "Puts yellow on a blue pallet"
+     },
+     {
+      "t": 44.133,
+      "v": 44.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 45.1,
+    "land": 45.867,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 46.133,
+    "cands": [
+     {
+      "t": 46.133,
+      "v": 46.433,
+      "ok": false,
+      "why": "Puts yellow on a red pallet"
+     },
+     {
+      "t": 47.3,
+      "v": 47.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 48.267,
+    "land": 49.033,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 49.3,
+    "cands": [
+     {
+      "t": 49.3,
+      "v": 49.6,
+      "ok": false,
+      "why": "Puts yellow on a blue pallet"
+     },
+     {
+      "t": 50.467,
+      "v": 50.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 51.433,
+    "land": 52.2,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 52.467,
+    "cands": [
+     {
+      "t": 52.467,
+      "v": 52.767,
+      "ok": false,
+      "why": "Puts yellow on a blue pallet"
+     },
+     {
+      "t": 53.633,
+      "v": 53.933,
+      "ok": false,
+      "why": "Puts yellow on a red pallet"
+     },
+     {
+      "t": 54.8,
+      "v": 55.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 55.767,
+    "land": 56.533,
+    "box": "yellow",
+    "to": "pallet"
+   }
+  ]
+ },
+ {
+  "id": "run93",
+  "family": "Stack only when needed",
+  "goal": "Create stacks of boxes up to height 2, avoiding stacking unless required",
+  "boxes": 13,
+  "duration": 44.467,
+  "end": 42.467,
+  "moves": [
+   {
+    "t": 0.8,
+    "cands": [
+     {
+      "t": 0.8,
+      "v": 1.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 2.1,
+    "land": 2.867,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 3.133,
+    "cands": [
+     {
+      "t": 3.133,
+      "v": 3.433,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 4.633,
+      "v": 4.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 5.933,
+    "land": 6.7,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 6.967,
+    "cands": [
+     {
+      "t": 6.967,
+      "v": 7.267,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 8.467,
+      "v": 8.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 9.767,
+    "land": 10.533,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 10.8,
+    "cands": [
+     {
+      "t": 10.8,
+      "v": 11.1,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 11.967,
+      "v": 12.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 12.933,
+    "land": 13.7,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 13.967,
+    "cands": [
+     {
+      "t": 13.967,
+      "v": 14.267,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 15.133,
+      "v": 15.433,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 16.3,
+      "v": 16.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 17.267,
+    "land": 18.033,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 18.3,
+    "cands": [
+     {
+      "t": 18.3,
+      "v": 18.6,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 19.467,
+      "v": 19.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 20.433,
+    "land": 21.2,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 21.467,
+    "cands": [
+     {
+      "t": 21.467,
+      "v": 21.767,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 22.633,
+      "v": 22.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 23.6,
+    "land": 24.367,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 24.633,
+    "cands": [
+     {
+      "t": 24.633,
+      "v": 24.933,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 25.8,
+      "v": 26.1,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 26.967,
+      "v": 27.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 27.933,
+    "land": 28.7,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 28.967,
+    "cands": [
+     {
+      "t": 28.967,
+      "v": 29.267,
+      "ok": false,
+      "why": "Stacks while pallet space is free"
+     },
+     {
+      "t": 30.133,
+      "v": 30.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 31.1,
+    "land": 31.867,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 32.133,
+    "cands": [
+     {
+      "t": 32.133,
+      "v": 32.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 33.1,
+    "land": 33.867,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 34.133,
+    "cands": [
+     {
+      "t": 34.133,
+      "v": 34.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 35.1,
+    "land": 35.867,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 36.133,
+    "cands": [
+     {
+      "t": 36.133,
+      "v": 36.433,
+      "ok": false,
+      "why": "Stack taller than 2"
+     },
+     {
+      "t": 37.3,
+      "v": 37.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 38.267,
+    "land": 39.033,
+    "box": "red",
+    "to": "stack"
+   },
+   {
+    "t": 39.3,
+    "cands": [
+     {
+      "t": 39.3,
+      "v": 39.6,
+      "ok": false,
+      "why": "Stack taller than 2"
+     },
+     {
+      "t": 40.467,
+      "v": 40.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 41.433,
+    "land": 42.2,
+    "box": "blue",
+    "to": "stack"
+   }
+  ]
+ },
+ {
+  "id": "run119",
+  "family": "Color accessibility",
+  "goal": "Stack the boxes with maximum height of 3, ensuring blue boxes are accessible",
+  "boxes": 24,
+  "duration": 82.133,
+  "end": 80.133,
+  "moves": [
+   {
+    "t": 0.8,
+    "cands": [
+     {
+      "t": 0.8,
+      "v": 1.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 2.1,
+    "land": 2.867,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 3.133,
+    "cands": [
+     {
+      "t": 3.133,
+      "v": 3.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 4.433,
+    "land": 5.2,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 5.467,
+    "cands": [
+     {
+      "t": 5.467,
+      "v": 5.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 6.767,
+    "land": 7.533,
+    "box": "red",
+    "to": "stack"
+   },
+   {
+    "t": 7.8,
+    "cands": [
+     {
+      "t": 7.8,
+      "v": 8.1,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 8.967,
+      "v": 9.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 9.933,
+    "land": 10.7,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 10.967,
+    "cands": [
+     {
+      "t": 10.967,
+      "v": 11.267,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 12.133,
+      "v": 12.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 13.1,
+    "land": 13.867,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 14.133,
+    "cands": [
+     {
+      "t": 14.133,
+      "v": 14.433,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 15.3,
+      "v": 15.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 16.267,
+    "land": 17.033,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 17.3,
+    "cands": [
+     {
+      "t": 17.3,
+      "v": 17.6,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 18.467,
+      "v": 18.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 19.433,
+    "land": 20.2,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 20.467,
+    "cands": [
+     {
+      "t": 20.467,
+      "v": 20.767,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 21.633,
+      "v": 21.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 22.6,
+    "land": 23.367,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 23.633,
+    "cands": [
+     {
+      "t": 23.633,
+      "v": 23.933,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 24.8,
+      "v": 25.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 25.767,
+    "land": 26.533,
+    "box": "red",
+    "to": "stack"
+   },
+   {
+    "t": 26.8,
+    "cands": [
+     {
+      "t": 26.8,
+      "v": 27.1,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 27.967,
+      "v": 28.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 28.933,
+    "land": 29.7,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 29.967,
+    "cands": [
+     {
+      "t": 29.967,
+      "v": 30.267,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 31.133,
+      "v": 31.433,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 32.3,
+      "v": 32.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 33.267,
+    "land": 34.033,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 34.3,
+    "cands": [
+     {
+      "t": 34.3,
+      "v": 34.6,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 35.467,
+      "v": 35.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 36.433,
+    "land": 37.2,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 37.467,
+    "cands": [
+     {
+      "t": 37.467,
+      "v": 37.767,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 38.633,
+      "v": 38.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 39.6,
+    "land": 40.367,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 40.633,
+    "cands": [
+     {
+      "t": 40.633,
+      "v": 40.933,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 41.8,
+      "v": 42.1,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 42.967,
+      "v": 43.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 43.933,
+    "land": 44.7,
+    "box": "yellow",
+    "to": "stack"
+   },
+   {
+    "t": 44.967,
+    "cands": [
+     {
+      "t": 44.967,
+      "v": 45.267,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 46.133,
+      "v": 46.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 47.1,
+    "land": 47.867,
+    "box": "red",
+    "to": "stack"
+   },
+   {
+    "t": 48.133,
+    "cands": [
+     {
+      "t": 48.133,
+      "v": 48.433,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 49.3,
+      "v": 49.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 50.267,
+    "land": 51.033,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 51.3,
+    "cands": [
+     {
+      "t": 51.3,
+      "v": 51.6,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 52.467,
+      "v": 52.767,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 53.633,
+      "v": 53.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 54.6,
+    "land": 55.367,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 55.633,
+    "cands": [
+     {
+      "t": 55.633,
+      "v": 55.933,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 56.8,
+      "v": 57.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 57.767,
+    "land": 58.533,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 58.8,
+    "cands": [
+     {
+      "t": 58.8,
+      "v": 59.1,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 59.967,
+      "v": 60.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 60.933,
+    "land": 61.7,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 61.967,
+    "cands": [
+     {
+      "t": 61.967,
+      "v": 62.267,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 63.133,
+      "v": 63.433,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 64.3,
+      "v": 64.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 65.267,
+    "land": 66.033,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 66.3,
+    "cands": [
+     {
+      "t": 66.3,
+      "v": 66.6,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 67.467,
+      "v": 67.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 68.433,
+    "land": 69.2,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 69.467,
+    "cands": [
+     {
+      "t": 69.467,
+      "v": 69.767,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 70.633,
+      "v": 70.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 71.6,
+    "land": 72.367,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 72.633,
+    "cands": [
+     {
+      "t": 72.633,
+      "v": 72.933,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 73.8,
+      "v": 74.1,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 74.967,
+      "v": 75.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 75.933,
+    "land": 76.7,
+    "box": "blue",
+    "to": "stack"
+   },
+   {
+    "t": 76.967,
+    "cands": [
+     {
+      "t": 76.967,
+      "v": 77.267,
+      "ok": false,
+      "why": "Stack taller than 3"
+     },
+     {
+      "t": 78.133,
+      "v": 78.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 79.1,
+    "land": 79.867,
+    "box": "blue",
+    "to": "stack"
+   }
+  ]
+ },
+ {
+  "id": "run111",
+  "family": "Placement ordering",
+  "goal": "Stack the boxes with maximum height of 1, following a right to left approach",
+  "boxes": 12,
+  "duration": 47.8,
+  "end": 45.8,
+  "moves": [
+   {
+    "t": 0.8,
+    "cands": [
+     {
+      "t": 0.8,
+      "v": 1.1,
+      "ok": false,
+      "why": "Breaks right-to-left order"
+     },
+     {
+      "t": 2.3,
+      "v": 2.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 3.6,
+    "land": 4.367,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 4.633,
+    "cands": [
+     {
+      "t": 4.633,
+      "v": 4.933,
+      "ok": false,
+      "why": "Breaks right-to-left order"
+     },
+     {
+      "t": 6.133,
+      "v": 6.433,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 7.633,
+      "v": 7.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 8.933,
+    "land": 9.7,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 9.967,
+    "cands": [
+     {
+      "t": 9.967,
+      "v": 10.267,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 11.467,
+      "v": 11.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 12.767,
+    "land": 13.533,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 13.8,
+    "cands": [
+     {
+      "t": 13.8,
+      "v": 14.1,
+      "ok": false,
+      "why": "Breaks right-to-left order"
+     },
+     {
+      "t": 14.967,
+      "v": 15.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 15.933,
+    "land": 16.7,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 16.967,
+    "cands": [
+     {
+      "t": 16.967,
+      "v": 17.267,
+      "ok": false,
+      "why": "Breaks right-to-left order"
+     },
+     {
+      "t": 18.133,
+      "v": 18.433,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 19.3,
+      "v": 19.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 20.267,
+    "land": 21.033,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 21.3,
+    "cands": [
+     {
+      "t": 21.3,
+      "v": 21.6,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 22.467,
+      "v": 22.767,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 23.433,
+    "land": 24.2,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 24.467,
+    "cands": [
+     {
+      "t": 24.467,
+      "v": 24.767,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 25.633,
+      "v": 25.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 26.6,
+    "land": 27.367,
+    "box": "red",
+    "to": "pallet"
+   },
+   {
+    "t": 27.633,
+    "cands": [
+     {
+      "t": 27.633,
+      "v": 27.933,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 28.8,
+      "v": 29.1,
+      "ok": false,
+      "why": "Breaks right-to-left order"
+     },
+     {
+      "t": 29.967,
+      "v": 30.267,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 30.933,
+    "land": 31.7,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 31.967,
+    "cands": [
+     {
+      "t": 31.967,
+      "v": 32.267,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 33.133,
+      "v": 33.433,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 34.1,
+    "land": 34.867,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 35.133,
+    "cands": [
+     {
+      "t": 35.133,
+      "v": 35.433,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 36.3,
+      "v": 36.6,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 37.267,
+    "land": 38.033,
+    "box": "yellow",
+    "to": "pallet"
+   },
+   {
+    "t": 38.3,
+    "cands": [
+     {
+      "t": 38.3,
+      "v": 38.6,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 39.467,
+      "v": 39.767,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 40.633,
+      "v": 40.933,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 41.6,
+    "land": 42.367,
+    "box": "blue",
+    "to": "pallet"
+   },
+   {
+    "t": 42.633,
+    "cands": [
+     {
+      "t": 42.633,
+      "v": 42.933,
+      "ok": false,
+      "why": "Stacks on a box (height 1 only)"
+     },
+     {
+      "t": 43.8,
+      "v": 44.1,
+      "ok": true,
+      "why": "Goal still reachable"
+     }
+    ],
+    "act": 44.767,
+    "land": 45.533,
+    "box": "red",
+    "to": "pallet"
+   }
+  ]
+ }
+]
